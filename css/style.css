@@ -165,3 +165,50 @@ form button {
 .task-item .delete-button:hover {
     background-color: #b91c1c;
 }
+
+
+/* Štítky priority a kategorie */
+.task-labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.priority,
+.category-label {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.priority-low {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.priority-medium {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.priority-high {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.category-label {
+    color: white;
+}
+
+/* Úkol po termínu */
+.task-item.task-overdue {
+    border-left-color: #dc2626;
+}
+
+.task-item .overdue {
+    color: #dc2626;
+    font-weight: bold;
+}
