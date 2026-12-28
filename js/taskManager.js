@@ -1,9 +1,15 @@
 
 import { Task } from "./task.js";
+import { StorageManager } from "./storageManager.js";
 
 export class TaskManager {
     constructor() {
-        this.tasks = [];
+        this.storage = new StorageManager();
+        this.tasks = this.storage.loadTasks();
+    }
+
+    save() {
+        this.storage.saveTasks(this.tasks);
     }
 
     addTask(title, description, priority, dueDate, categoryId) {
@@ -19,6 +25,8 @@ export class TaskManager {
         );
 
         this.tasks.push(task);
+        this.save();
+
         return task;
     }
 
@@ -31,6 +39,7 @@ export class TaskManager {
 
         if (task) {
             task.update(title, description, priority, dueDate, categoryId);
+            this.save();
         }
 
         return task;
@@ -38,6 +47,7 @@ export class TaskManager {
 
     deleteTask(id) {
         this.tasks = this.tasks.filter(task => task.id !== id);
+        this.save();
     }
 
     toggleTask(id) {
@@ -45,6 +55,7 @@ export class TaskManager {
 
         if (task) {
             task.toggleCompleted();
+            this.save();
         }
     }
 
