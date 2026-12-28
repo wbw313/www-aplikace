@@ -2,7 +2,7 @@
 import { TaskManager } from "./taskManager.js";
 import { Category } from "./category.js";
 
-// Správce úkolů načte uložená data z localStorage.
+// Správce úkolů
 const manager = new TaskManager();
 
 // Předdefinované kategorie
@@ -22,36 +22,69 @@ const priorityLabels = {
 // HTML prvky
 const form = document.getElementById("task-form");
 const taskList = document.getElementById("task-list");
+const formHeading = document.getElementById("form-heading");
+const submitButton = document.getElementById("submit-button");
+const cancelButton = document.getElementById("cancel-button");
 
-// Formátování data na český zápis
+// ID úkolu, který právě upravujeme
+// null znamená vytváření nového úkolu
+let editingTaskId = null;
+
+// Český formát data
 function formatDate(dateString) {
     if (!dateString) {
         return "Bez termínu";
     }
 
     const [year, month, day] = dateString.split("-");
-
     return `${Number(day)}. ${Number(month)}. ${year}`;
 }
 
-// Kontrola, zda je úkol po termínu
+// Kontrola prošlého termínu
 function isOverdue(task) {
     if (!task.dueDate || task.completed) {
         return false;
     }
 
-    // Dnešní datum ve formátu YYYY-MM-DD
     const today = new Date();
     const year = today.getFullYear();
     const month = String(today.getMonth() + 1).padStart(2, "0");
     const day = String(today.getDate()).padStart(2, "0");
 
-    const todayString = `${year}-${month}-${day}`;
-
-    return task.dueDate < todayString;
+    return task.dueDate < `${year}-${month}-${day}`;
 }
 
-// Vykreslení všech úkolů
+// Vyčištění formuláře a návrat do režimu přidávání
+function resetForm() {
+    editingTaskId = null;
+    form.reset();
+
+    formHeading.textContent = "Nový úkol";
+    submitButton.textContent = "Přidat úkol";
+    cancelButton.hidden = true;
+}
+
+// Zahájení úpravy existujícího úkolu
+function startEditing(task) {
+    editingTaskId = task.id;
+
+    document.getElementById("title").value = task.title;
+    document.getElementById("description").value = task.description;
+    document.getElementById("priority").value = task.priority;
+    document.getElementById("dueDate").value = task.dueDate || "";
+    document.getElementById("category").value = task.categoryId;
+
+    formHeading.textContent = "Upravit úkol";
+    submitButton.textContent = "Uložit změny";
+    cancelButton.hidden = false;
+
+    formHeading.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+// Vykreslení úkolů
 function renderTasks() {
     const tasks = manager.getAllTasks();
 
@@ -68,11 +101,11 @@ function renderTasks() {
         const item = document.createElement("div");
         item.className = "task-item";
 
-        // Název úkolu
+        // Název
         const title = document.createElement("h3");
         title.textContent = task.title;
 
-        // Popis úkolu
+        // Popis
         const description = document.createElement("p");
         description.textContent = task.description;
 
@@ -95,7 +128,7 @@ function renderTasks() {
             categoryLabel.style.backgroundColor = category.color;
         }
 
-        // Termín dokončení
+        // Termín
         const dueDate = document.createElement("p");
         const overdue = isOverdue(task);
 
@@ -108,8 +141,9 @@ function renderTasks() {
             item.classList.add("task-overdue");
         }
 
-        // Tlačítko Dokončit / Vrátit mezi aktivní
+        // Tlačítko Dokončit
         const completeButton = document.createElement("button");
+
         completeButton.textContent = task.completed
             ? "Vrátit mezi aktivní"
             : "Dokončit";
@@ -117,6 +151,15 @@ function renderTasks() {
         completeButton.addEventListener("click", function() {
             manager.toggleTask(task.id);
             renderTasks();
+        });
+
+        // NOVÉ: Tlačítko Upravit
+        const editButton = document.createElement("button");
+        editButton.textContent = "Upravit";
+        editButton.className = "edit-button";
+
+        editButton.addEventListener("click", function() {
+            startEditing(task);
         });
 
         // Tlačítko Smazat
@@ -131,33 +174,41 @@ function renderTasks() {
 
             if (confirmed) {
                 manager.deleteTask(task.id);
+
+                // Pokud mažeme právě upravovaný úkol,
+                // vrátíme formulář do výchozího stavu.
+                if (editingTaskId === task.id) {
+                    resetForm();
+                }
+
                 renderTasks();
             }
         });
 
-        // Dokončené úkoly
         if (task.completed) {
             item.classList.add("completed");
         }
 
-        // Sestavení karty úkolu
+        // Štítky
         const labels = document.createElement("div");
         labels.className = "task-labels";
         labels.appendChild(priority);
         labels.appendChild(categoryLabel);
 
+        // Sestavení úkolu
         item.appendChild(title);
         item.appendChild(description);
         item.appendChild(labels);
         item.appendChild(dueDate);
         item.appendChild(completeButton);
+        item.appendChild(editButton);
         item.appendChild(deleteButton);
 
         taskList.appendChild(item);
     });
 }
 
-// Zpracování formuláře
+// Odeslání formuláře
 form.addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -172,17 +223,33 @@ form.addEventListener("submit", function(event) {
         return;
     }
 
-    manager.addTask(
-        title,
-        description,
-        priority,
-        dueDate,
-        categoryId
-    );
+    if (editingTaskId !== null) {
+        // Úprava existujícího úkolu
+        manager.updateTask(
+            editingTaskId,
+            title,
+            description,
+            priority,
+            dueDate,
+            categoryId
+        );
+    } else {
+        // Vytvoření nového úkolu
+        manager.addTask(
+            title,
+            description,
+            priority,
+            dueDate,
+            categoryId
+        );
+    }
 
-    form.reset();
+    resetForm();
     renderTasks();
 });
 
-// Vykreslení uložených úkolů při spuštění
+// Zrušení úpravy
+cancelButton.addEventListener("click", resetForm);
+
+// První vykreslení úkolů
 renderTasks();

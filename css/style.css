@@ -212,3 +212,29 @@ form button {
     color: #dc2626;
     font-weight: bold;
 }
+
+
+/* Tlačítko pro úpravu úkolu */
+.task-item .edit-button {
+    background-color: #f59e0b;
+    margin-left: 10px;
+}
+
+.task-item .edit-button:hover {
+    background-color: #d97706;
+}
+
+/* Tlačítko pro zrušení úpravy */
+#cancel-button {
+    background-color: #64748b;
+    margin-top: 10px;
+}
+
+#cancel-button:hover {
+    background-color: #475569;
+}
+
+/* Skrytá tlačítka se nesmí zobrazovat */
+[hidden] {
+    display: none !important;
+}
