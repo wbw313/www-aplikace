@@ -154,3 +154,14 @@ form button {
 .task-item.completed button:hover {
     background-color: #475569;
 }
+
+
+/* Tlačítko pro odstranění úkolu */
+.task-item .delete-button {
+    background-color: #dc2626;
+    margin-left: 10px;
+}
+
+.task-item .delete-button:hover {
+    background-color: #b91c1c;
+}
