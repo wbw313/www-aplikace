@@ -123,3 +123,34 @@ form button {
     margin: 6px 0;
     color: #64748b;
 }
+
+
+/* Dokončené úkoly */
+.task-item.completed {
+    background-color: #f0fdf4;
+    border-left-color: #16a34a;
+}
+
+.task-item.completed h3 {
+    text-decoration: line-through;
+    color: #64748b;
+}
+
+/* Tlačítko pro dokončení */
+.task-item button {
+    margin-top: 12px;
+    background-color: #16a34a;
+}
+
+.task-item button:hover {
+    background-color: #15803d;
+}
+
+/* Tlačítko pro vrácení mezi aktivní */
+.task-item.completed button {
+    background-color: #64748b;
+}
+
+.task-item.completed button:hover {
+    background-color: #475569;
+}
