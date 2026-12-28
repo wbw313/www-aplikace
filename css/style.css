@@ -1,0 +1,42 @@
+
+/* Základní nastavení stránky */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #252b37;
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 20px;
+}
+
+/* Hlavní nadpis */
+h1 {
+    color: #2563eb;
+    font-size: 36px;
+}
+
+/* Nadpis sekce */
+h2 {
+    margin-top: 40px;
+}
+
+/* Odstavce */
+p {
+    line-height: 1.6;
+}
+
+/* Tlačítko */
+button {
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Efekt při najetí myší */
+button:hover {
+    background-color: #1d4ed8;
+}
