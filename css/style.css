@@ -238,3 +238,32 @@ form button {
 [hidden] {
     display: none !important;
 }
+
+
+/* Kontejner tlačítek filtrování */
+.task-filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+/* Výchozí vzhled filtrů */
+.filter-button {
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+.filter-button:hover {
+    background-color: #cbd5e1;
+}
+
+/* Aktivní filtr */
+.filter-button.active {
+    background-color: #2563eb;
+    color: white;
+}
+
+.filter-button.active:hover {
+    background-color: #1d4ed8;
+}

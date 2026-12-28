@@ -2,17 +2,14 @@
 import { TaskManager } from "./taskManager.js";
 import { Category } from "./category.js";
 
-// Správce úkolů
 const manager = new TaskManager();
 
-// Předdefinované kategorie
 const categories = [
     new Category("school", "Škola", "#2563eb"),
     new Category("work", "Práce", "#16a34a"),
     new Category("personal", "Osobní", "#9333ea")
 ];
 
-// České názvy priorit
 const priorityLabels = {
     low: "Nízká",
     medium: "Střední",
@@ -26,8 +23,13 @@ const formHeading = document.getElementById("form-heading");
 const submitButton = document.getElementById("submit-button");
 const cancelButton = document.getElementById("cancel-button");
 
-// ID úkolu, který právě upravujeme
-// null znamená vytváření nového úkolu
+// Tlačítka filtrování
+const filterButtons = document.querySelectorAll(".filter-button");
+
+// Aktuálně vybraný filtr
+let currentFilter = "all";
+
+// ID právě upravovaného úkolu
 let editingTaskId = null;
 
 // Český formát data
@@ -54,7 +56,7 @@ function isOverdue(task) {
     return task.dueDate < `${year}-${month}-${day}`;
 }
 
-// Vyčištění formuláře a návrat do režimu přidávání
+// Vrácení formuláře do výchozího stavu
 function resetForm() {
     editingTaskId = null;
     form.reset();
@@ -64,7 +66,7 @@ function resetForm() {
     cancelButton.hidden = true;
 }
 
-// Zahájení úpravy existujícího úkolu
+// Zahájení úpravy úkolu
 function startEditing(task) {
     editingTaskId = task.id;
 
@@ -84,15 +86,23 @@ function startEditing(task) {
     });
 }
 
-// Vykreslení úkolů
+// Vykreslení úkolů podle aktuálního filtru
 function renderTasks() {
-    const tasks = manager.getAllTasks();
+    const tasks = manager.getFilteredTasks(currentFilter);
 
     taskList.replaceChildren();
 
     if (tasks.length === 0) {
         const message = document.createElement("p");
-        message.textContent = "Zatím nemáte žádné úkoly.";
+
+        if (currentFilter === "completed") {
+            message.textContent = "Nemáte žádné dokončené úkoly.";
+        } else if (currentFilter === "active") {
+            message.textContent = "Nemáte žádné aktivní úkoly.";
+        } else {
+            message.textContent = "Zatím nemáte žádné úkoly.";
+        }
+
         taskList.appendChild(message);
         return;
     }
@@ -128,7 +138,7 @@ function renderTasks() {
             categoryLabel.style.backgroundColor = category.color;
         }
 
-        // Termín
+        // Termín dokončení
         const dueDate = document.createElement("p");
         const overdue = isOverdue(task);
 
@@ -153,7 +163,7 @@ function renderTasks() {
             renderTasks();
         });
 
-        // NOVÉ: Tlačítko Upravit
+        // Tlačítko Upravit
         const editButton = document.createElement("button");
         editButton.textContent = "Upravit";
         editButton.className = "edit-button";
@@ -175,8 +185,6 @@ function renderTasks() {
             if (confirmed) {
                 manager.deleteTask(task.id);
 
-                // Pokud mažeme právě upravovaný úkol,
-                // vrátíme formulář do výchozího stavu.
                 if (editingTaskId === task.id) {
                     resetForm();
                 }
@@ -195,7 +203,7 @@ function renderTasks() {
         labels.appendChild(priority);
         labels.appendChild(categoryLabel);
 
-        // Sestavení úkolu
+        // Sestavení karty úkolu
         item.appendChild(title);
         item.appendChild(description);
         item.appendChild(labels);
@@ -207,6 +215,23 @@ function renderTasks() {
         taskList.appendChild(item);
     });
 }
+
+// Přepínání filtrů
+filterButtons.forEach(button => {
+    button.addEventListener("click", function() {
+        currentFilter = button.dataset.filter;
+
+        // Zvýrazníme aktivní tlačítko
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        // Překreslíme seznam úkolů
+        renderTasks();
+    });
+});
 
 // Odeslání formuláře
 form.addEventListener("submit", function(event) {
@@ -224,7 +249,6 @@ form.addEventListener("submit", function(event) {
     }
 
     if (editingTaskId !== null) {
-        // Úprava existujícího úkolu
         manager.updateTask(
             editingTaskId,
             title,
@@ -234,7 +258,6 @@ form.addEventListener("submit", function(event) {
             categoryId
         );
     } else {
-        // Vytvoření nového úkolu
         manager.addTask(
             title,
             description,
@@ -251,5 +274,5 @@ form.addEventListener("submit", function(event) {
 // Zrušení úpravy
 cancelButton.addEventListener("click", resetForm);
 
-// První vykreslení úkolů
+// První vykreslení
 renderTasks();
