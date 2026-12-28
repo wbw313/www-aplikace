@@ -8,12 +8,66 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>MyTasks</h1>
-    <p>Jednoduchá webová aplikace pro správu úkolů.</p>
 
-    <h2>Moje úkoly</h2>
-    <p>Zatím nemáte žádné úkoly.</p>
+    <header>
+        <h1>MyTasks</h1>
+        <p>Jednoduchá webová aplikace pro správu úkolů.</p>
+    </header>
 
-    <button>+ Nový úkol</button>
+    <main>
+        <section>
+            <h2>Moje úkoly</h2>
+
+            <div id="task-list">
+                <p>Zatím nemáte žádné úkoly.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Nový úkol</h2>
+
+            <form id="task-form">
+
+                <label for="title">Název úkolu:</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    required
+                >
+
+                <label for="description">Popis:</label>
+                <textarea
+                    id="description"
+                    name="description"
+                ></textarea>
+
+                <label for="priority">Priorita:</label>
+                <select id="priority" name="priority">
+                    <option value="low">Nízká</option>
+                    <option value="medium">Střední</option>
+                    <option value="high">Vysoká</option>
+                </select>
+
+                <label for="dueDate">Termín dokončení:</label>
+                <input
+                    type="date"
+                    id="dueDate"
+                    name="dueDate"
+                >
+
+                <label for="category">Kategorie:</label>
+                <select id="category" name="category">
+                    <option value="school">Škola</option>
+                    <option value="work">Práce</option>
+                    <option value="personal">Osobní</option>
+                </select>
+
+                <button type="submit">Přidat úkol</button>
+
+            </form>
+        </section>
+    </main>
+    <script type="module" src="js/app.js"></script>
 </body>
 </html>
