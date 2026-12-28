@@ -265,17 +265,17 @@ GitHub Pages:
 
 ### 5.2 Struktura projektu
 
-Projekt bude organizován následovně:
+Projekt je organizován následovně:
 
     www-aplikace/
     ├── index.html
     ├── css/
     │   └── style.css
     ├── js/
-    │   ├── Task.js
-    │   ├── Category.js
-    │   ├── TaskManager.js
-    │   ├── StorageManager.js
+    │   ├── task.js
+    │   ├── category.js
+    │   ├── taskManager.js
+    │   ├── storageManager.js
     │   └── app.js
     ├── docs/
     │   ├── funkcni-specifikace.md
@@ -290,16 +290,16 @@ Hlavní HTML stránka aplikace.
 css/style.css:
 Soubor obsahující styly uživatelského rozhraní.
 
-js/Task.js:
+js/task.js:
 Implementace třídy Task.
 
-js/Category.js:
+js/category.js:
 Implementace třídy Category.
 
-js/TaskManager.js:
+js/taskManager.js:
 Implementace správy úkolů.
 
-js/StorageManager.js:
+js/storageManager.js:
 Implementace ukládání a načítání dat.
 
 js/app.js:
